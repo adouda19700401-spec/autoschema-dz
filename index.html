@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AutoSchema DZ : schémas automobiles, pièces, moteur, électricité et fusibles.">
+<title>AutoSchéma DZ — Guides automobiles</title>
+<style>
+:root{--bg:#071923;--panel:#102b39;--accent:#19d3b0;--text:#f1f7fa;--muted:#a8bfca}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(140deg,#06151e,#0b2635);color:var(--text)}
+header{padding:22px 16px;text-align:center;background:#0b2431;border-bottom:1px solid #1d4655}
+.logo{font-size:28px;font-weight:800;color:var(--accent)}
+header p{color:var(--muted);margin:8px 0 14px}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+select,input{padding:12px;border-radius:10px;border:1px solid #315364;background:#102b39;color:white;font-size:16px}
+main{max-width:1050px;margin:auto;padding:20px 14px}
+.intro{background:var(--panel);padding:18px;border-radius:16px;margin-bottom:18px}
+h2{font-size:21px;margin:0 0 12px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.filters input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid #244657;border-radius:14px;padding:16px}
+.card h3{margin:0 0 8px;color:var(--accent)}
+.card p{color:var(--muted);font-size:14px;min-height:36px}
+a.btn{display:inline-block;background:var(--accent);color:#05201d;text-decoration:none;font-weight:bold;padding:10px 13px;border-radius:9px}
+.note{margin-top:20px;padding:15px;border:1px solid #3b5968;border-radius:12px;color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🔧 AutoSchéma DZ</div>
+<p id="subtitle">Schémas, pièces, moteur, électricité et fusibles pour de nombreuses marques.</p>
+<div class="controls">
+<select id="lang" aria-label="Language">
+<option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option>
+<option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option>
+<option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option>
+</select>
+<select id="brand" aria-label="Marque"><option value="">Toutes les marques</option></select>
+</div>
+</header>
+<main>
+<section class="intro">
+<h2 id="welcome">Trouvez rapidement les informations de votre voiture</h2>
+<p id="desc">Choisissez une marque, puis recherchez un schéma ou un guide.</p>
+</section>
+
+<div class="filters">
+<select id="brand">
+<option value="">Toutes les marques</option>
+</select>
+<input id="search" placeholder="Rechercher : fusibles, moteur, modèle…">
+</div>
+
+<div class="grid" id="cards"></div>
+
+<div class="note" id="legal">
+Important : ce site est un annuaire de recherche indépendant.
+Les schémas exacts varient selon le modèle, l’année et le moteur.
+Vérifiez les informations avant toute réparation.
+</div>
+</main>
+
+<footer>AutoSchéma DZ · Site indépendant</footer>
+
+<script>
+const brands=["Audi","BMW","Citroën","Dacia","Fiat","Ford","Hyundai","Kia","Mercedes-Benz","Nissan","Opel","Peugeot","Renault","Seat","Skoda","Toyota","Volkswagen","Volvo","Chevrolet","Mazda","Mitsubishi","Suzuki","Honda","Jeep","Land Rover","Porsche","Tesla","Chery","Geely","MG"];
+
+const topics=[
+"Schéma moteur",
+"Pièces et références",
+"Électricité et câblage",
+"Boîte à fusibles",
+"Emplacement des relais",
+"Capteurs et injecteurs",
+"Distribution et courroie",
+"Freins et ABS",
+"Climatisation",
+"Manuel d’entretien"
+];
+
+const langIndex={
+fr:0,en:1,ar:2,es:3,de:4,it:5,pt:6,tr:7,ru:8,zh:9
+};
+
+const translations={
+fr:["Toutes les marques","Rechercher","Rechercher le guide"],
+en:["All brands","Search","Search guide"],
+ar:["كل العلامات","بحث","ابحث عن الدليل"],
+es:["Todas las marcas","Buscar","Buscar guía"],
+de:["Alle Marken","Suche","Anleitung suchen"],
+it:["Tutte le marche","Cerca","Cerca guida"],
+pt:["Todas as marcas","Pesquisar","Pesquisar guia"],
+tr:["Tüm markalar","Ara","Kılavuz ara"],
+ru:["Все марки","Поиск","Найти руководство"],
+zh:["所有品牌","搜索","搜索指南"]
+};
+
+const brandSel=document.getElementById("brand");
+const cards=document.getElementById("cards");
+
+brands.forEach(b=>brandSel.add(new Option(b,b)));
+
+function render(){
+const lang=document.getElementById("lang").value;
+const t=translations[lang]||translations.fr;
+const q=document.getElementById("search").value.toLowerCase();
+const selected=brandSel.value;
+
+brandSel.options[0].text=t[0];
+document.getElementById("search").placeholder=t[1];
+cards.innerHTML="";
+
+topics.forEach(topic=>{
+brands.filter(brand=>!selected||brand===selected).forEach(brand=>{
+const text=(brand+" "+topic).toLowerCase();
+if(q&&!text.includes(q))return;
+
+const card=document.createElement("article");
+card.className="card";
+
+card.innerHTML=
+`<h3>${brand} · ${topic}</h3>
+<p>${topic} pour ${brand}</p>
+<a class="btn" target="_blank" rel="noopener"
+href="https://www.google.com/search?q=${encodeURIComponent(brand+" "+topic+" diagram workshop manual")}">${t[2]}</a>`;
+
+cards.appendChild(card);
+});
+});
+}
+
+document.getElementById("lang").addEventListener("change",render);
+brandSel.addEventListener("change",render);
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
