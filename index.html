@@ -49,6 +49,7 @@ footer{text-align:center;color:var(--muted);padding:25px 15px}footer nav{display
 <input id="engine" aria-label="Moteur" placeholder="Moteur (ex. 1.6 HDi)">
 </div>
 <div class="filters"><input id="search" placeholder="Rechercher : fusibles, moteur, modèle…"></div>
+<button type="button" class="btn" id="mainSearch" style="margin-top:4px">🔎 Rechercher</button>
 </section>
 <div class="grid" id="cards"></div>
 <section class="info">
@@ -117,7 +118,13 @@ function render(){
   c.append(h,p,a);cards.appendChild(c);
  }));
 }
-document.getElementById("lang").addEventListener("change",render);brandSel.addEventListener("change",render);document.getElementById("search").addEventListener("input",render);render();
+document.getElementById("lang").addEventListener("change",render);brandSel.addEventListener("change",render);document.getElementById("search").addEventListener("input",render);
+document.getElementById("mainSearch").addEventListener("click",()=>{
+ const parts=[brandSel.value,document.getElementById("model").value,document.getElementById("year").value,document.getElementById("engine").value,document.getElementById("search").value,"schéma guide technique automobile"].filter(Boolean);
+ if(parts.length===1){alert("Choisissez au moins une marque ou saisissez un modèle, une année, un moteur ou un sujet.");return;}
+ window.open("https://www.google.com/search?q="+encodeURIComponent(parts.join(" ")),"_blank","noopener");
+});
+render();
 </script>
 <script>
 document.querySelectorAll('.info').forEach((s,i)=>{s.id=['about','privacy','contact'][i]});
