@@ -3,29 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AutoSchema DZ : schémas automobiles, pièces, moteur, électricité et fusibles.">
-<title>AutoSchéma DZ — Guides automobiles</title>
+<meta name="description" content="AutoSchéma DZ : trouvez des recherches ciblées de schémas moteur, pièces, électricité, fusibles et guides d'entretien par marque et modèle.">
+<meta name="robots" content="index,follow">
+<title>AutoSchéma DZ — Schémas et guides automobiles</title>
 <style>
 :root{--bg:#071923;--panel:#102b39;--accent:#19d3b0;--text:#f1f7fa;--muted:#a8bfca}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(140deg,#06151e,#0b2635);color:var(--text)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(140deg,#06151e,#0b2635);color:var(--text);line-height:1.55}
 header{padding:22px 16px;text-align:center;background:#0b2431;border-bottom:1px solid #1d4655}
-.logo{font-size:28px;font-weight:800;color:var(--accent)}
-header p{color:var(--muted);margin:8px 0 14px}
-.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-select,input{padding:12px;border-radius:10px;border:1px solid #315364;background:#102b39;color:white;font-size:16px}
-main{max-width:1050px;margin:auto;padding:20px 14px}
-.intro{background:var(--panel);padding:18px;border-radius:16px;margin-bottom:18px}
-h2{font-size:21px;margin:0 0 12px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.filters input{flex:1;min-width:200px}
+.logo{font-size:28px;font-weight:800;color:var(--accent)}header p{color:var(--muted);margin:8px 0 14px}
+.controls,.filters,.vehicle{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+select,input{padding:12px;border-radius:10px;border:1px solid #315364;background:#102b39;color:white;font-size:16px;max-width:100%}
+main{max-width:1050px;margin:auto;padding:20px 14px}.intro,.info{background:var(--panel);padding:18px;border-radius:16px;margin-bottom:18px}
+h2{font-size:21px;margin:0 0 12px}.filters{margin:15px 0}.filters input{flex:1;min-width:220px}
+.vehicle{justify-content:flex-start;margin:14px 0}.vehicle input{flex:1;min-width:135px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid #244657;border-radius:14px;padding:16px}
-.card h3{margin:0 0 8px;color:var(--accent)}
-.card p{color:var(--muted);font-size:14px;min-height:36px}
-a.btn{display:inline-block;background:var(--accent);color:#05201d;text-decoration:none;font-weight:bold;padding:10px 13px;border-radius:9px}
+.card{background:var(--panel);border:1px solid #244657;border-radius:14px;padding:16px}.card h3{margin:0 0 8px;color:var(--accent);font-size:18px}.card p{color:var(--muted);font-size:14px;min-height:36px}
+a.btn,.btn{display:inline-block;background:var(--accent);color:#05201d;text-decoration:none;font-weight:bold;padding:10px 13px;border-radius:9px;border:0;cursor:pointer}
 .note{margin-top:20px;padding:15px;border:1px solid #3b5968;border-radius:12px;color:var(--muted);font-size:13px}
-footer{text-align:center;color:var(--muted);padding:25px}
+.info h2{color:var(--accent)}.info p,.info li{color:#d7e4e9}.info a,footer a{color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:25px 15px}footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+[dir="rtl"]{text-align:right}
+@media(max-width:480px){.logo{font-size:24px}main{padding:15px 10px}}
 </style>
 </head>
 <body>
@@ -44,98 +42,86 @@ footer{text-align:center;color:var(--muted);padding:25px}
 <main>
 <section class="intro">
 <h2 id="welcome">Trouvez rapidement les informations de votre voiture</h2>
-<p id="desc">Choisissez une marque, puis recherchez un schéma ou un guide.</p>
-</section>
-
-<div class="filters">
-<select id="brand">
-<option value="">Toutes les marques</option>
-</select>
-<input id="search" placeholder="Rechercher : fusibles, moteur, modèle…">
+<p id="desc">Choisissez une marque, indiquez le modèle, l'année et le moteur, puis recherchez un schéma ou un guide.</p>
+<div class="vehicle">
+<input id="model" aria-label="Modèle" placeholder="Modèle (ex. 208, Golf, Clio)">
+<input id="year" aria-label="Année" placeholder="Année (ex. 2013)" inputmode="numeric">
+<input id="engine" aria-label="Moteur" placeholder="Moteur (ex. 1.6 HDi)">
 </div>
-
+<div class="filters"><input id="search" placeholder="Rechercher : fusibles, moteur, modèle…"></div>
+</section>
 <div class="grid" id="cards"></div>
-
-<div class="note" id="legal">
-Important : ce site est un annuaire de recherche indépendant.
-Les schémas exacts varient selon le modèle, l’année et le moteur.
-Vérifiez les informations avant toute réparation.
+<section class="info">
+<h2>À propos d’AutoSchéma DZ</h2>
+<p>AutoSchéma DZ est un annuaire indépendant qui aide les automobilistes à trouver des ressources techniques publiques concernant différentes marques, modèles et systèmes automobiles. Le site propose des recherches ciblées vers des ressources disponibles en ligne.</p>
+<p>AutoSchéma DZ n’est pas affilié aux constructeurs automobiles et ne prétend pas héberger ni vérifier l’ensemble des documents trouvés par les moteurs de recherche.</p>
+</section>
+<section class="info">
+<h2>Confidentialité</h2>
+<p>Cette version du site ne demande pas de compte et ne collecte pas volontairement les informations saisies dans les champs de recherche. Les recherches sont transmises au service externe choisi lorsque vous cliquez sur un bouton. Ce service applique sa propre politique de confidentialité.</p>
+<p>Si des outils de mesure d’audience, des cookies publicitaires ou Google AdSense sont ajoutés ultérieurement, cette politique devra être mise à jour pour expliquer précisément les données utilisées et permettre les choix requis des visiteurs, selon leur pays.</p>
+</section>
+<section class="info">
+<h2>Contact</h2>
+<p>Pour une correction ou une suggestion, contactez l’éditeur du site en utilisant les coordonnées qui seront publiées ici. Aucun formulaire de contact n’est actif dans cette version.</p>
+</section>
+<div class="note">
+<strong>Important — sécurité et exactitude :</strong> les schémas exacts varient selon le modèle, l’année, le moteur et la finition. Vérifiez toujours la référence du document et les spécifications du véhicule. Les interventions sur les circuits électriques, airbags, freins et systèmes haute tension doivent être confiées à une personne qualifiée. Respectez les droits des éditeurs des documents externes.
 </div>
 </main>
-
-<footer>AutoSchéma DZ · Site indépendant</footer>
-
+<footer>
+<nav><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Accueil</a><a href="#about">À propos</a><a href="#privacy">Confidentialité</a><a href="#contact">Contact</a></nav>
+AutoSchéma DZ · Annuaire indépendant · © 2026
+</footer>
 <script>
 const brands=["Audi","BMW","Citroën","Dacia","Fiat","Ford","Hyundai","Kia","Mercedes-Benz","Nissan","Opel","Peugeot","Renault","Seat","Skoda","Toyota","Volkswagen","Volvo","Chevrolet","Mazda","Mitsubishi","Suzuki","Honda","Jeep","Land Rover","Porsche","Tesla","Chery","Geely","MG"];
-
 const topics=[
-"Schéma moteur",
-"Pièces et références",
-"Électricité et câblage",
-"Boîte à fusibles",
-"Emplacement des relais",
-"Capteurs et injecteurs",
-"Distribution et courroie",
-"Freins et ABS",
-"Climatisation",
-"Manuel d’entretien"
+["Schéma moteur","Engine diagram","مخطط المحرك","Esquema del motor","Motordiagramm","Schema motore","Diagrama do motor","Motor şeması","Схема двигателя","发动机图"],
+["Pièces et références","Parts & references","قطع الغيار","Piezas y referencias","Teile & Nummern","Ricambi e codici","Peças e referências","Parçalar ve kodlar","Детали и номера","零件与编号"],
+["Électricité & câblage","Electrical & wiring","الكهرباء والأسلاك","Electricidad y cableado","Elektrik & Verkabelung","Elettricità e cablaggio","Eletricidade e cablagem","Elektrik ve kablo","Электрика и проводка","电路与接线"],
+["Boîte à fusibles","Fuse box","علبة المصاهر","Caja de fusibles","Sicherungskasten","Scatola fusibili","Caixa de fusíveis","Sigorta kutusu","Блок предохранителей","保险丝盒"],
+["Emplacement des relais","Relay locations","أماكن المرحلات","Ubicación de relés","Relaispositionen","Posizione relè","Localização dos relés","Röle konumları","Расположение реле","继电器位置"],
+["Capteurs & injecteurs","Sensors & injectors","الحساسات والحاقنات","Sensores e inyectores","Sensoren & Einspritzdüsen","Sensori e iniettori","Sensores e injetores","Sensörler ve enjektörler","Датчики и форсунки","传感器与喷油器"],
+["Distribution & courroie","Timing & belt","التوقيت والسير","Distribución y correa","Steuerung & Riemen","Distribuzione e cinghia","Distribuição e correia","Triger ve kayış","ГРМ и ремень","正时与皮带"],
+["Freins & ABS","Brakes & ABS","الفرامل و ABS","Frenos y ABS","Bremsen & ABS","Freni e ABS","Travões e ABS","Fren ve ABS","Тормоза и ABS","刹车与ABS"],
+["Climatisation","Air conditioning","التكييف","Aire acondicionado","Klimaanlage","Climatizzazione","Ar condicionado","Klima","Кондиционер","空调"],
+["Manuel d’entretien","Maintenance manual","دليل الصيانة","Manual de mantenimiento","Wartungshandbuch","Manuale manutenzione","Manual de manutenção","Bakım kılavuzu","Руководство по обслуживанию","维修手册"]
 ];
-
-const langIndex={
-fr:0,en:1,ar:2,es:3,de:4,it:5,pt:6,tr:7,ru:8,zh:9
+const ui={
+fr:["Toutes les marques","Rechercher : fusibles, moteur, modèle…","Schémas, pièces, moteur, électricité et fusibles pour de nombreuses marques.","Trouvez rapidement les informations de votre voiture","Choisissez une marque, indiquez le modèle, l'année et le moteur, puis recherchez un schéma ou un guide.","Rechercher le guide","Modèle (ex. 208, Golf, Clio)","Année (ex. 2013)","Moteur (ex. 1.6 HDi)"],
+en:["All brands","Search: fuses, engine, model…","Diagrams, parts, engine, electrical and fuse information for many brands.","Find your car information quickly","Choose a brand, enter the model, year and engine, then search for a diagram or guide.","Search guide","Model (e.g. 208, Golf, Clio)","Year (e.g. 2013)","Engine (e.g. 1.6 HDi)"],
+ar:["كل العلامات","ابحث: المصاهر، المحرك، الطراز…","مخططات وقطع ومحرك وكهرباء ومصاهر لعدة علامات.","اعثر بسرعة على معلومات سيارتك","اختر العلامة وأدخل الطراز والسنة والمحرك ثم ابحث عن مخطط أو دليل.","ابحث عن الدليل","الطراز","السنة","المحرك"],
+es:["Todas las marcas","Buscar: fusibles, motor, modelo…","Diagramas, piezas, motor, electricidad y fusibles de muchas marcas.","Encuentra rápido la información de tu coche","Elige la marca e indica modelo, año y motor para buscar un esquema o guía.","Buscar guía","Modelo (ej. 208)","Año","Motor"],
+de:["Alle Marken","Suche: Sicherungen, Motor, Modell…","Diagramme, Teile, Motor, Elektrik und Sicherungen vieler Marken.","Fahrzeuginformationen schnell finden","Marke, Modell, Jahr und Motor auswählen und nach einem Diagramm suchen.","Anleitung suchen","Modell","Jahr","Motor"],
+it:["Tutte le marche","Cerca: fusibili, motore, modello…","Schemi, ricambi, motore, elettricità e fusibili di molte marche.","Trova rapidamente le informazioni dell’auto","Scegli marca, modello, anno e motore per cercare uno schema o una guida.","Cerca guida","Modello","Anno","Motore"],
+pt:["Todas as marcas","Pesquisar: fusíveis, motor, modelo…","Diagramas, peças, motor, eletricidade e fusíveis de várias marcas.","Encontre rapidamente informações do carro","Escolha marca, modelo, ano e motor para procurar um esquema ou guia.","Pesquisar guia","Modelo","Ano","Motor"],
+tr:["Tüm markalar","Ara: sigorta, motor, model…","Birçok marka için şema, parça, motor, elektrik ve sigorta bilgileri.","Araç bilgilerini hızla bulun","Marka, model, yıl ve motor bilgilerini seçerek şema arayın.","Kılavuz ara","Model","Yıl","Motor"],
+ru:["Все марки","Поиск: предохранители, двигатель, модель…","Схемы, детали, двигатель, электрика и предохранители многих марок.","Быстро найдите информацию об автомобиле","Выберите марку, модель, год и двигатель для поиска схемы или руководства.","Найти руководство","Модель","Год","Двигатель"],
+zh:["所有品牌","搜索：保险丝、发动机、车型…","多种品牌的图纸、零件、发动机、电路和保险丝信息。","快速查找汽车信息","选择品牌并输入车型、年份和发动机，搜索相关图纸或指南。","搜索指南","车型","年份","发动机"]
 };
-
-const translations={
-fr:["Toutes les marques","Rechercher","Rechercher le guide"],
-en:["All brands","Search","Search guide"],
-ar:["كل العلامات","بحث","ابحث عن الدليل"],
-es:["Todas las marcas","Buscar","Buscar guía"],
-de:["Alle Marken","Suche","Anleitung suchen"],
-it:["Tutte le marche","Cerca","Cerca guida"],
-pt:["Todas as marcas","Pesquisar","Pesquisar guia"],
-tr:["Tüm markalar","Ara","Kılavuz ara"],
-ru:["Все марки","Поиск","Найти руководство"],
-zh:["所有品牌","搜索","搜索指南"]
-};
-
-const brandSel=document.getElementById("brand");
-const cards=document.getElementById("cards");
-
+const langIndex={fr:0,en:1,ar:2,es:3,de:4,it:5,pt:6,tr:7,ru:8,zh:9};
+const brandSel=document.getElementById("brand"),cards=document.getElementById("cards");
 brands.forEach(b=>brandSel.add(new Option(b,b)));
-
 function render(){
-const lang=document.getElementById("lang").value;
-const t=translations[lang]||translations.fr;
-const q=document.getElementById("search").value.toLowerCase();
-const selected=brandSel.value;
-
-brandSel.options[0].text=t[0];
-document.getElementById("search").placeholder=t[1];
-cards.innerHTML="";
-
-topics.forEach(topic=>{
-brands.filter(brand=>!selected||brand===selected).forEach(brand=>{
-const text=(brand+" "+topic).toLowerCase();
-if(q&&!text.includes(q))return;
-
-const card=document.createElement("article");
-card.className="card";
-
-card.innerHTML=
-`<h3>${brand} · ${topic}</h3>
-<p>${topic} pour ${brand}</p>
-<a class="btn" target="_blank" rel="noopener"
-href="https://www.google.com/search?q=${encodeURIComponent(brand+" "+topic+" diagram workshop manual")}">${t[2]}</a>`;
-
-cards.appendChild(card);
-});
-});
+ const l=document.getElementById("lang").value,t=ui[l],q=document.getElementById("search").value.toLowerCase(),b=brandSel.value;
+ document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+ document.getElementById("subtitle").textContent=t[2];document.getElementById("welcome").textContent=t[3];document.getElementById("desc").textContent=t[4];
+ document.getElementById("search").placeholder=t[1];document.getElementById("model").placeholder=t[6];document.getElementById("year").placeholder=t[7];document.getElementById("engine").placeholder=t[8];brandSel.options[0].text=t[0];
+ cards.innerHTML="";
+ topics.forEach(topic=>brands.filter(x=>!b||x===b).forEach(brand=>{
+  const title=topic[langIndex[l]],text=(brand+" "+title+" "+topic[0]).toLowerCase();if(q&&!text.includes(q))return;
+  const c=document.createElement("article");c.className="card";const h=document.createElement("h3");h.textContent=brand+" · "+title;
+  const p=document.createElement("p");p.textContent=title+" — "+brand;
+  const a=document.createElement("a");a.className="btn";a.target="_blank";a.rel="noopener noreferrer";a.textContent=t[5];
+  a.href="#";a.addEventListener("click",e=>{e.preventDefault();const details=[brand,document.getElementById("model").value,document.getElementById("year").value,document.getElementById("engine").value,title,"workshop manual wiring diagram"].filter(Boolean).join(" ");window.open("https://www.google.com/search?q="+encodeURIComponent(details),"_blank","noopener");});
+  c.append(h,p,a);cards.appendChild(c);
+ }));
 }
-
-document.getElementById("lang").addEventListener("change",render);
-brandSel.addEventListener("change",render);
-document.getElementById("search").addEventListener("input",render);
-render();
+document.getElementById("lang").addEventListener("change",render);brandSel.addEventListener("change",render);document.getElementById("search").addEventListener("input",render);render();
+</script>
+<script>
+document.querySelectorAll('.info').forEach((s,i)=>{s.id=['about','privacy','contact'][i]});
+document.querySelector('footer nav a[href="#top"]').setAttribute('href','#');
 </script>
 </body>
 </html>
